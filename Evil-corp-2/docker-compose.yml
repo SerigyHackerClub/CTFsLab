@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    container_name: sqli-backend
+    ports:
+      - "5500:5500"
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    container_name: sqli-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
