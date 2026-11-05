@@ -16,7 +16,7 @@ Para parar:
 
 ```bash
 docker compose down
-
+```
 
 
 ### Dicas
