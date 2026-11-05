@@ -23,6 +23,4 @@ docker compose down
 ### Dicas
 
 
-A Evil Corp achava que uma mensagem genérica de "Login efetuado" impediria o vazamento de dados. 
-
-Eles esqueceram que o comando `UNION` permite anexar os resultados da sua própria consulta à query original. Se você descobrir qual campo do banco é refletido no retorno da API, poderá usar essa "janela" para ler a senha do `admin` dos `users` que estão salvos.
+A Evil Corp acabou de fazer um sistema de login para pagina admin, porém acho que eles não perceberam que o usuario sempre vai tentar alguma presepada, você vai tentar logar com o `admin` não importa qual senha ele tenha, você não irá precisar. Pelo menos foi oque o kaskafta falou!
