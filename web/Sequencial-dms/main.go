@@ -21,15 +21,15 @@ type record struct {
 }
 
 var records = []record{
-	{ID: 1001, Name: "Rebellion", OwnerID: "dante", Value: "A espada de duas mãos herdada de Sparda, equilibrada para golpes rápidos e precisos."},
-	{ID: 1002, Name: "Ebony & Ivory", OwnerID: "dante", Value: "Um par de pistolas gêmeas, leves e rápidas, para manter pressão à distância."},
-	{ID: 1003, Name: "Cerberus", OwnerID: "dante", Value: "Um nunchaku tríplice de gelo, ágil e versátil, ótimo para combos em área."},
-	{ID: 1004, Name: "Agni & Rudra", OwnerID: "dante", Value: "Espadas gêmeas de fogo e vento, que alternam entre ataques flamejantes e golpes giratórios."},
-	{ID: 1005, Name: "Nevan", OwnerID: "dante", Value: "Uma guitarra em forma de morcego que libera ondas elétricas e invoca morcegos para atacar à distância."},
-	{ID: 1006, Name: "Lucifer", OwnerID: "dante", Value: "Lâminas vermelhas que se transformam em explosivos e se cravam nos inimigos antes de detonar."},
-	{ID: 1007, Name: "Shotgun", OwnerID: "dante", Value: "Uma escopeta de curto alcance com poder de fogo devastador em combate próximo."},
-	{ID: 1008, Name: "Spiral", OwnerID: "dante", Value: "Um rifle de precisão com disparos perfurantes, ideal para alvos distantes."},
-	{ID: 2001, Name: "Beowulf", OwnerID: "rival", Value: "Manoplas e grevas de luz que concentram força devastadora em ataques de curta distância."},
+	{ID: 1, Name: "Rebellion", OwnerID: "dante", Value: "A espada de duas mãos herdada de Sparda, equilibrada para golpes rápidos e precisos."},
+	{ID: 2, Name: "Ebony & Ivory", OwnerID: "dante", Value: "Um par de pistolas gêmeas, leves e rápidas, para manter pressão à distância."},
+	{ID: 3, Name: "Cerberus", OwnerID: "dante", Value: "Um nunchaku tríplice de gelo, ágil e versátil, ótimo para combos em área."},
+	{ID: 4, Name: "Agni & Rudra", OwnerID: "dante", Value: "Espadas gêmeas de fogo e vento, que alternam entre ataques flamejantes e golpes giratórios."},
+	{ID: 5, Name: "Nevan", OwnerID: "dante", Value: "Uma guitarra em forma de morcego que libera ondas elétricas e invoca morcegos para atacar à distância."},
+	{ID: 6, Name: "Lucifer", OwnerID: "dante", Value: "Lâminas vermelhas que se transformam em explosivos e se cravam nos inimigos antes de detonar."},
+	{ID: 7, Name: "Shotgun", OwnerID: "dante", Value: "Uma escopeta de curto alcance com poder de fogo devastador em combate próximo."},
+	{ID: 8, Name: "Spiral", OwnerID: "dante", Value: "Um rifle de precisão com disparos perfurantes, ideal para alvos distantes."},
+	{ID: 9, Name: "Beowulf", OwnerID: "rival", Value: "Manoplas e grevas de luz que concentram força devastadora em ataques de curta distância."},
 	{ID: 1337, Name: "Yamato", OwnerID: "rival", Value: "Uma katana lendária capaz de cortar o espaço. SERIGY{y4m4t0_cut_1d0r_b3tw33n_w0rlds}"},
 }
 
