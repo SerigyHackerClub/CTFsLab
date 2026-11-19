@@ -1,0 +1,14 @@
+services:
+  credencial-da-muralha:
+    build: .
+    container_name: credencial-da-muralha
+    environment:
+      APP_ADDR: 0.0.0.0:8080
+    ports:
+      - "8080:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

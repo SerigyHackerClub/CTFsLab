@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0e14">
+    <title>A Muralha · Portal de Comando</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/login.js" defer></script>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5l7-3z"/>
+              <path d="M12 6v10M9 9h6M9.5 14h5"/>
+            </svg>
+          </span>
+          <span>PATRULHA DA NOITE<span class="brand-muted"> / CASTELO NEGRO</span></span>
+        </div>
+        <span class="oath-pill"><span class="pulse-dot"></span> O JURAMENTO ESTÁ EM VIGOR</span>
+      </header>
+
+      <main class="layout">
+        <section class="hero" aria-label="Sobre a Muralha">
+          <p class="eyebrow">SEDE DO COMANDO <span class="eyebrow-line"></span> DOSSIÊ 001</p>
+          <h1>A MURALHA<br><span>não se defenderá sozinha.</span></h1>
+          <p class="intro">Este é o terminal de comando da Patrulha da Noite. O acesso é restrito aos guardiões que juraram defender o reino dos Sete Reinos além da Muralha.</p>
+          <p class="intro subtle">Identifique-se para consultar os registros confidenciais do Castelo Negro.</p>
+
+          <div class="raven-note">
+            <span class="raven-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7c3 0 5 1 7 3 1-3 4-5 8-5-1 2-2 3-3 4 2 1 4 3 5 6-3-1-5-1-7 0-2-3-5-5-10-5l-2-1 2-2z"/></svg>
+            </span>
+            <span><strong>Mensagem do Corvo Branco:</strong> dizem que alguns custodes nunca trocaram a senha que veio de fábrica com o cargo. Comece pelo óbvio.</span>
+          </div>
+
+          <span class="hero-index" aria-hidden="true">N / W</span>
+        </section>
+
+        <section class="panel" aria-label="Formulário de acesso">
+          <div class="panel-topline">
+            <span class="panel-label"><span class="status-indicator"></span> TERMINAL DE ACESSO</span>
+            <span class="panel-badge">NÍVEL: RESTRITO</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="panel-heading">
+              <h2>Identificação</h2>
+              <p>Apresente suas credenciais de guardião.</p>
+            </div>
+
+            <form id="login-form" class="login-form" novalidate>
+              <label for="username">USUÁRIO</label>
+              <div class="input-row">
+                <span class="input-prefix" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+                </span>
+                <input id="username" name="username" type="text" placeholder="nome de usuario" autocomplete="username" spellcheck="false" required>
+              </div>
+
+              <label for="password">SENHA</label>
+              <div class="input-row">
+                <span class="input-prefix" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+                </span>
+                <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+              </div>
+
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+
+              <button type="submit" class="submit-btn">
+                <span>Entrar na Muralha</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+
+            <p class="footnote"><span>✦</span> "A noite é escura e cheia de terrores." — axiomático</p>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>PATRULHA DA NOITE <span class="sep">/</span> TERMINAL DE TREINAMENTO</span>
+          <span>Ambiente isolado · dados fictícios</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

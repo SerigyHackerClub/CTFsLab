@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0e14">
+    <title>Painel de Comando · Castelo Negro</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5l7-3z"/>
+              <path d="M12 6v10M9 9h6M9.5 14h5"/>
+            </svg>
+          </span>
+          <span>PATRULHA DA NOITE<span class="brand-muted"> / CASTELO NEGRO</span></span>
+        </div>
+        <button id="logout-btn" class="logout-btn" type="button">Encerrar sessão ↗</button>
+      </header>
+
+      <main class="dashboard">
+        <div class="dash-header">
+          <p class="eyebrow">PAINEL DE COMANDO <span class="eyebrow-line"></span> ACESSO AUTORIZADO</p>
+          <h1>Bem-vindo de volta, <span>Guardião.</span></h1>
+          <p class="intro">A Muralha responde ao seu comando. Abaixo, o relatório confidencial liberado para o seu cargo.</p>
+        </div>
+
+        <div class="dash-grid">
+          <section class="stat-card" aria-label="Status da Muralha">
+            <span class="stat-label">STATUS DA MURALHA</span>
+            <span class="stat-value">OPERACIONAL</span>
+            <span class="stat-meta">3.000 pés de gelo · 700 pés de altura</span>
+          </section>
+          <section class="stat-card" aria-label="Patrulha">
+            <span class="stat-label">EFETIVO EM SERVIÇO</span>
+            <span class="stat-value">998</span>
+            <span class="stat-meta">Irmãos juramentados ativos</span>
+          </section>
+          <section class="stat-card" aria-label="Turno">
+            <span class="stat-label">TURNO ATUAL</span>
+            <span class="stat-value">NOITE</span>
+            <span class="stat-meta">Torre dos Custodes · Castelo Negro</span>
+          </section>
+        </div>
+
+        <section class="flag-panel" aria-label="Relatório confidencial">
+          <div class="flag-topline">
+            <span class="flag-stamp">DOCUMENTO DESCLASSIFICADO · USO INTERNO</span>
+            <span class="flag-seal" aria-hidden="true">✦</span>
+          </div>
+          <div class="flag-content">
+            <p class="flag-kicker">RELATÓRIO CONFIDENCIAL — SENHA DA MURALHA</p>
+            <h2>A credencial que protegia o portão</h2>
+            <p class="flag-desc">Ao usar uma credencial padrão, o guardião expôs o segredo mais bem guardado do Norte. Aqui está a sua recompensa:</p>
+
+            <div id="flag-box" class="flag-box">
+              <span class="flag-loading">Descriptografando registro...</span>
+            </div>
+
+            <p id="flag-error" class="flag-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <footer class="footer dash-footer">
+          <span>PATRULHA DA NOITE <span class="sep">/</span> TERMINAL DE TREINAMENTO</span>
+          <span>Ambiente isolado · dados fictícios</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
