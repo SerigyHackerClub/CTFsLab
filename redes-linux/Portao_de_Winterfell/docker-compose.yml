@@ -1,0 +1,9 @@
+services:
+  winterfell-ssh:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: winterfell-ssh
+    ports:
+      - "2222:22"
+    restart: unless-stopped

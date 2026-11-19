@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <strings.h>
 
+// gets() foi removido do C23, mas é exatamente a vulnerabilidade do desafio
+extern char *gets(char *s);
+
 // Definição das cores usando Códigos ANSI
 #define RESET   "\033[0m"
 #define RED     "\033[1;31m"  // Negrito e Vermelho (Dante)
@@ -13,9 +16,12 @@
 #define GRAY    "\033[1;30m"  // Negrito e Cinza (Menu)
 
 
-// função que nunca é chamada 
-// MUITO FACIL 
 
+
+// função que nunca é chamada
+// MUITO FACIL
+
+/*
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠿⠟⠋⠉⠉⠙⠙⠋⠛⠙⠛⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
@@ -51,14 +57,15 @@
 ⣿⣿⣿⡿⠟⣋⣥⣶⣿⣿⢋⣥⣾⣿⣿⣿⣿⡿⣣⡾⣫⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢸⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⢸
 ⡿⠟⣫⠴⣿⣿⣿⣿⢟⣴⣿⣿⣿⣿⣿⣿⠟⡴⢫⣾⣿⣿⣯⣭⣭⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣽⠰⣻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⢒⠈⠀⠀⠀⠀⠀⠀⠘
 // MUITO FACIL
+*/
+// O retorno é sobrescrito via overflow, então a pilha chega desalinhada
+// em relação à ABI. Esse atributo realinha antes de chamar printf.
+__attribute__((force_align_arg_pointer))
 void jackpot(void) {
-
   printf("\n"YELLOW "[+] SSS - Smokin' Sexy Style!!!" RESET "\n");
   printf(GREEN "[+] JACKPOT! Você explorou o buffer overflow com sucesso!" RESET "\n");
-  printf(YELLOW " Sua flag chefe: " RED);
-
-  putchar('\n');
-
+  printf(YELLOW " Sua flag chefe: " RED "%s" RESET "\n", flag);
+  exit(0);
 }
 
 void escolher_dante() {
@@ -67,9 +74,9 @@ void escolher_dante() {
     puts("\n--- DANTE ---");
     puts("Dante: \"Let's rock, baby!\"");
     puts("Qual o nome da sua arma favorita para essa missao?");
-    
+
     // A vulnerabilidade de Buffer Overflow está aqui.
-    // 'gets' não verifica o limite de 32 bytes de 'arma_personalizada'.
+    // 'gets' não verifica o limite de  'arma_personalizada'.
     gets(arma_personalizada);
     
     printf("Dante equipou: %s. Hora do show!\n", arma_personalizada);
