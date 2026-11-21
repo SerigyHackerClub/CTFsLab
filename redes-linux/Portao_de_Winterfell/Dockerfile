@@ -3,7 +3,7 @@ FROM alpine:3.20
 RUN apk add --no-cache openssh sudo && \
     ssh-keygen -A && \
     adduser -D -s /bin/sh ned_stark && \
-    echo "ned_stark:lajcmagja89" | chpasswd && \
+    echo "ned_stark:TANGERINE1" | chpasswd && \
     echo "ned_stark ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/ned_stark && \
     sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config && \
     sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin no/' /etc/ssh/sshd_config && \
