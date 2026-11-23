@@ -1,0 +1,6 @@
+Anotacoes pessoais (nao deixar no share!!)
+Lembrar de trocar a senha do acesso remoto da torre de guarda.
+  host : este mesmo servidor, porta SSH
+  user : eomer
+  pass : cavalo_de_edoras_74
+Depois de entrar, olhar o que ficou no meu diretorio.

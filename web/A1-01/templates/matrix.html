@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construct</title>
+<style>
+  :root { --bg:#050a06; --fg:#7dff9a; --dim:#2f6b3e; --red:#ff2e3d; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family:"Courier New",ui-monospace,monospace; }
+  canvas { position:fixed; inset:0; opacity:.35; z-index:0; }
+  main { position:relative; z-index:1; max-width:640px; margin:0 auto; padding:14vh 1.5rem 2rem; }
+  h1 { font-size:clamp(1.6rem,5vw,2.4rem); font-weight:400; margin:0 0 1.5rem; }
+  p { line-height:1.6; max-width:60ch; }
+  .tag { display:inline-block; padding:.5rem 1rem; border:1px solid var(--dim); margin-top:1rem; }
+  .flag { border:1px solid var(--red); color:var(--red); padding:1rem; margin-top:1.5rem;
+    word-break:break-all; font-size:1.1rem; }
+  .pill { display:inline-block; width:14px; height:14px; border-radius:50%;
+    background:var(--red); margin-right:.5rem; vertical-align:middle; }
+  @media (prefers-reduced-motion: reduce) { canvas { display:none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+{% if admin %}
+  <h1><span class="pill"></span>Você escolheu a pílula vermelha.</h1>
+  <p>Bem-vindo ao mundo real, Neo. Aqui está o que o sistema escondia:</p>
+  <div class="flag">{{ flag }}</div>
+{% else %}
+  <h1>Acesso restrito ao Construct.</h1>
+  <p>Você está logado como usuário comum. A realidade que você enxerga foi escolhida por outra pessoa.</p>
+  <p>Apenas administradores podem ver o que está por trás da simulação.</p>
+  <span class="tag">papel atual: usuário</span>
+{% endif %}
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function fit(){c.width=innerWidth;c.height=innerHeight}
+fit();addEventListener('resize',fit);
+const chars='01アイウエオカキクケコ'.split('');
+let cols,drops;
+function init(){cols=Math.floor(c.width/16);drops=Array(cols).fill(0).map(()=>Math.random()*-50)}
+init();addEventListener('resize',init);
+setInterval(()=>{
+  x.fillStyle='rgba(5,10,6,.12)';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#7dff9a';x.font='14px monospace';
+  drops.forEach((y,i)=>{
+    x.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,y*16);
+    drops[i]=(y*16>c.height&&Math.random()>.975)?0:y+1;
+  });
+},60);
+</script>
+</body>
+</html>

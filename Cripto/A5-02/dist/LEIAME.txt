@@ -1,0 +1,32 @@
+RUNAS DE MORIA
+========================================
+
+As portas de Durin guardam seus segredos sob dois
+cadeados. Nenhum deles cede à força; é preciso
+compreender as runas gravadas pelos antigos anões.
+
+Dois fragmentos foram encontrados nas ruínas de
+Khazad-dum. Ambos guardam mensagens ocultas,
+protegidas por mecanismos distintos.
+
+A primeira runa está contida em:
+
+    runas_parte1.bin
+
+Decifre-a para descobrir como romper o segundo
+cadeado.
+
+Dizem que os antigos anões não confiavam em
+chaves convencionais. Seus mecanismos operavam
+com combinações de símbolos, onde o mesmo
+elemento aplicado duas vezes pode restaurar
+aquilo que antes estava oculto.
+
+O segundo fragmento talvez não esteja escrito
+como texto, mas representado por símbolos que
+precisam ser interpretados antes de serem
+decifrados.
+
+Que a sabedoria dos antigos guie seu caminho.
+
+========================================

@@ -1,0 +1,5 @@
+services:
+  rohirrim:
+    build: .
+    ports: ["4445:445", "2222:22"]
+    restart: unless-stopped

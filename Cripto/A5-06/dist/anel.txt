@@ -1,0 +1,16 @@
+Tres Aneis para os Reis-Elfos sob o ceu,
+Sete para os Senhores-Anoes em seus salroes de pedra,
+Nove para os Homens Mortais fadados a morrer,
+Um para o Senhor do Escuro em seu escuro trono.
+
+O Anel Unico foi forjado com uma chave publica fraca demais.
+A mensagem foi cifrada em blocos de 9 bytes.
+
+n = 719523848548010260849667
+e = 65537
+
+c = [
+  260321315509681666135,
+  56544472092781012282218,
+  270914987220004386322915
+]

@@ -1,0 +1,123 @@
+cd ~
+ls -la
+pwd
+whoami
+date
+uptime
+clear
+cd ~/projects
+ls -lah
+mkdir -p ~/projects/fsociety
+cd ~/projects/fsociety
+git status
+git log --oneline -5
+git branch
+vim README.md
+cat README.md
+touch todo.txt
+echo " revisar scripts antes de enviar" >> todo.txt
+cat todo.txt
+mkdir -p ~/backup
+cd ~/backup
+ls -la
+df -h
+du -sh ~/projects
+free -h
+ps aux | head
+top -b -n 1
+uname -a
+cat /etc/os-release
+hostname
+ip addr
+ip route
+ping -c 2 192.168.1.1
+cat /etc/hosts
+ss -tuln
+cd ~/projects
+find . -maxdepth 2 -type f
+find ~/ -name "*.log" 2>/dev/null
+grep -R "TODO" ~/projects 2>/dev/null
+grep -R "FIXME" ~/projects 2>/dev/null
+cd ~/projects/fsociety
+git diff
+git status
+git add README.md
+git commit -m "update project notes"
+git log --oneline
+cd ~/projects
+cp todo.txt ~/backup/
+ls -lh ~/backup
+cd ~
+nano .bashrc
+source ~/.bashrc
+alias
+history | tail
+which python3
+python3 --version
+which gcc
+gcc --version
+sudo apt update
+apt list --installed 2>/dev/null | head
+cd ~/projects
+mkdir test
+cd test
+touch test1.txt test2.txt
+ls -l
+rm test2.txt
+cat /etc/passwd | head
+who
+w
+last | head
+echo U0VSSUdZe2Jhc2hfaGlzdG9yeV9kZV9lbGxpb3RfYmMyOWJjfQ== | base64 -d
+cd ~/projects/fsociety
+vim notes.txt
+cat notes.txt
+mkdir -p scripts
+cd scripts
+nano cleanup.sh
+chmod +x cleanup.sh
+ls -l
+cd ~/projects
+tar -czf backup-project.tar.gz fsociety
+ls -lh backup-project.tar.gz
+mv backup-project.tar.gz ~/backup/
+cd ~/backup
+ls -lh
+file backup-project.tar.gz
+tar -tzf backup-project.tar.gz | head
+cd ~
+ssh root@192.168.1.10
+ssh elliot@192.168.1.20
+history | grep ssh
+cd ~/projects
+curl -I https://example.com
+wget -q https://example.com -O /tmp/example.html
+ls -lh /tmp/example.html
+rm /tmp/example.html
+journalctl -n 10
+systemctl --type=service --state=running
+crontab -l
+env | sort | head
+echo "lembrete: trocar a senha do roteador depois"
+cd ~/projects/fsociety
+git status
+git diff --stat
+vim README.md
+cd ~
+mkdir -p ~/documents
+touch ~/documents/meeting.txt
+echo "reuniao sexta-feira" >> ~/documents/meeting.txt
+cat ~/documents/meeting.txt
+cp ~/documents/meeting.txt ~/backup/
+ls -la ~/documents
+cd ~/projects
+find . -type d
+cd ~/projects/fsociety
+grep -n "install" README.md
+wc -l README.md
+wc -c README.md
+cd ~
+history -c
+history
+ls -la
+cd ~/projects

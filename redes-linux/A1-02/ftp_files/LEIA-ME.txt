@@ -1,0 +1,2 @@
+Servidor de arquivos publico de Zion.
+Arquivos de operacao ficam em /pub.

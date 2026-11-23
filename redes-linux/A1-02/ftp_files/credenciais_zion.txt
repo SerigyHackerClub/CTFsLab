@@ -1,0 +1,8 @@
+=== ZION MAINFRAME - ACESSO DE MANUTENCAO ===
+Documento interno. Nao compartilhar fora do Nebuchadnezzar.
+
+Servico : telnet (porta 23)
+Usuario : morpheus
+Senha   : w4k3_up_n30
+
+Obs.: trocar a senha apos a proxima rotacao.

@@ -1,0 +1,5 @@
+services:
+  portao-negro:
+    build: .
+    ports: ["8080:8080", "7001:7001", "7002:7002", "7003:7003", "7777:7777"]
+    restart: unless-stopped

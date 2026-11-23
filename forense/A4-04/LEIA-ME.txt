@@ -1,0 +1,3 @@
+disco.img.gz: imagem ext2 de 16MB. Descompacte (gunzip disco.img.gz) e use ferramentas de
+recuperação de arquivos deletados (testdisk, photorec, extundelete ou até `strings`/`grep`
+nos blocos brutos) para encontrar o conteúdo do arquivo apagado "segredo.txt".

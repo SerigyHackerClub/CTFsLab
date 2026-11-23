@@ -1,0 +1,8 @@
+mensagem.bin: ciphertext bruto (AES-ECB, bloco de 16 bytes).
+mensagem_hex.txt: o mesmo ciphertext, em hexdump, para inspeção visual.
+
+Observe: os dois primeiros blocos de 16 bytes (offsets 0x00 e 0x10) são idênticos.
+Isso só acontece em ECB quando o mesmo bloco de texto puro se repete — é a marca
+registrada do modo. A chave é fraca: é o hash MD5 (16 bytes) de um nome que aparece
+na lore deste Ato. Depois de descobrir a chave, decifre com:
+  openssl enc -d -aes-128-ecb -K <chave em hex> -nosalt -in mensagem.bin -out saida.bin
