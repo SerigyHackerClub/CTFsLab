@@ -1,0 +1,14 @@
+Caça a Red John — A8-06 (flag final do Ato 8)
+
+Red John deixou uma confissão cifrada (05_confissao.enc) e quatro
+arquivos de pistas. Cada pista entrega um FRAGMENTO da senha.
+Junte os fragmentos na ordem certa (a ordem está nas datas dos
+arquivos), decifre a confissão e siga as instruções que estão
+dentro dela até a flag.
+
+A senha NÃO está escrita em lugar nenhum. Você precisa montá-la.
+
+Decifrar:
+  openssl enc -d -aes-256-cbc -pbkdf2 -in 05_confissao.enc -out confissao.txt
+
+Formato da flag: SERIGY{...}

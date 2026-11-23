@@ -1,0 +1,31 @@
+Return-Path: <noreply@bounce.criminal-net.example>
+Received: from mx.baker-street221b.example (mx.baker-street221b.example [203.0.113.10])
+ by inbox.holmes-mail.example with ESMTPS id 7c1f9a2e
+ for <sherlock@baker-street221b.example>; Tue, 03 Mar 2026 22:14:09 +0000
+Received: from relay.mailhop-free.example (relay.mailhop-free.example [198.51.100.77])
+ by mx.baker-street221b.example with ESMTP id 55aa21;
+ Tue, 03 Mar 2026 22:14:07 +0000
+Received: from lair.moriarty-crime.example (HELO SERIGY{headers_de_moriarty_237daf}) [192.0.2.66]
+ by relay.mailhop-free.example with SMTP id 98d3;
+ Tue, 03 Mar 2026 22:14:05 +0000
+Authentication-Results: inbox.holmes-mail.example;
+ spf=fail smtp.mailfrom=baker-street221b.example (domain does not designate 192.0.2.66 as permitted sender);
+ dkim=fail header.d=baker-street221b.example (signature verification failed);
+ dmarc=fail (p=REJECT) header.from=baker-street221b.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baker-street221b.example; s=default;
+ h=from:to:subject:date; bh=Zm9yZ2VkLWJvZHktaGFzaA==; b=aW52YWxpZC1zaWduYXR1cmU=
+From: Sherlock Holmes <sherlock@baker-street221b.example>
+To: Sherlock Holmes <sherlock@baker-street221b.example>
+Subject: Um pequeno enigma para o senhor
+Date: Tue, 03 Mar 2026 22:14:05 +0000
+Message-ID: <20260303221405.98d3@lair.moriarty-crime.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Caro Sr. Holmes,
+
+Este e-mail parece ter sido enviado pelo senhor mesmo. Curioso, não?
+Quem confia apenas no remetente exibido já perdeu a partida.
+
+Atenciosamente,
+M.
