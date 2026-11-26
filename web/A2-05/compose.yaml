@@ -1,7 +1,7 @@
 services:
-  sequencial-dms:
+  arquivos-do-cbi:
     build: .
-    container_name: sequencial-dms-lab
+    container_name: arquivos-do-cbi-lab
     environment:
       APP_ADDR: 0.0.0.0:8080
     ports:

@@ -4,7 +4,7 @@ const resultArea = document.querySelector("#result-area");
 
 async function requestJSON(url) {
   const response = await fetch(url, {
-    headers: { "X-Lab-User": "dante" },
+    headers: { "X-Lab-User": "jane" },
   });
   const data = await response.json();
   if (!response.ok) {
@@ -20,23 +20,23 @@ async function lookupRecord(id) {
   }
   resultArea.innerHTML = '<div class="loading">Consultando ID…</div>';
   try {
-    const item = await requestJSON(`/api/records/${encodeURIComponent(id)}`);
-    const isOtherOwner = item.owner_id !== "dante";
+    const item = await requestJSON(`/api/casos/${encodeURIComponent(id)}`);
+    const isOtherOwner = item.owner_id !== "jane";
     resultArea.innerHTML = `
       <article class="result-card">
         <div class="result-heading">
-          <span class="result-label">ARMA ENCONTRADA</span>
+          <span class="result-label">RESULTADO DA BUSCA</span>
           <span class="result-id"></span>
         </div>
         <h2 class="result-name"></h2>
         <p class="result-value"></p>
         <div class="result-owner"></div>
-        ${isOtherOwner ? '<div class="result-warning"><span aria-hidden="true">!</span> Arma de outro usuário acessível pela sessão de Dante.</div>' : ""}
+        ${isOtherOwner ? '<div class="result-warning"><span aria-hidden="true">!</span> Caso de outro agente acessível pela sessão de Jane.</div>' : ""}
       </article>`;
     resultArea.querySelector(".result-id").textContent = `#${item.id}`;
     resultArea.querySelector(".result-name").textContent = item.name;
     resultArea.querySelector(".result-value").textContent = item.value;
-    resultArea.querySelector(".result-owner").textContent = `PROPRIETÁRIO · ${item.owner_id}`;
+    resultArea.querySelector(".result-owner").textContent = `AGENTE RESPONSÁVEL · ${item.owner_id}`;
   } catch (error) {
     showError(error.message);
   }
@@ -51,3 +51,9 @@ lookupForm.addEventListener("submit", (event) => {
   event.preventDefault();
   lookupRecord(recordIDInput.value);
 });
+
+const caseID = new URLSearchParams(window.location.search).get("id");
+if (caseID) {
+  recordIDInput.value = caseID;
+  lookupRecord(caseID);
+}

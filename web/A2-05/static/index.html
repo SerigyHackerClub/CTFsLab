@@ -3,63 +3,103 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#100d0e">
-    <title>Devil Hunter Armory · Arquivo de armas</title>
+    <meta name="theme-color" content="#d8d7d1">
+    <title>Arquivos do CBI · Visualização de casos</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="Devil Hunter Armory">
-          <span class="brand-mark" aria-hidden="true">DH</span>
-          <span>DEVIL HUNTER<span class="brand-muted"> / ARMORY</span></span>
+      <header class="agency-header">
+        <a class="agency-brand" href="/" aria-label="Sistema de Arquivos do CBI">
+          <span class="agency-seal" aria-hidden="true">
+            <span class="seal-inner">CBI</span>
+          </span>
+          <span class="agency-name">
+            <strong>CALIFORNIA BUREAU OF INVESTIGATION</strong>
+            <span>Sistema de Arquivos Policiais · Divisão Criminal</span>
+          </span>
         </a>
-        <span class="lab-pill"><span class="pulse-dot"></span> ARQUIVO LOCAL · ACESSO RESTRITO</span>
+        <div class="system-status">
+          <span class="status-light"></span>
+          <div>
+            <small>ESTAÇÃO</small>
+            <strong>JANE / TERMINAL 04</strong>
+          </div>
+        </div>
       </header>
 
+      <nav class="record-nav" aria-label="Navegação do sistema">
+        <span class="nav-active">Consulta de registros</span>
+        <span>Casos ativos</span>
+        <span>Relatórios</span>
+        <span class="nav-security">NÍVEL DE ACESSO: RESTRITO</span>
+      </nav>
+
       <main class="archive-layout">
-        <section class="hero-copy" aria-label="Arsenal do caçador">
-          <p class="eyebrow">DIVISÃO DE CAÇA <span class="eyebrow-line"></span> DOSSIÊ 07</p>
-          <h1>Armas para<br><span>caçar demônios.</span></h1>
-          <p class="intro-text">O arsenal de Dante está catalogado neste arquivo. Cada artefato possui um identificador próprio — encontre seu próximo recurso de combate.</p>
-          <div class="hero-note">
-            <span class="hero-note-mark" aria-hidden="true">!</span>
-            <span>Os registros deveriam ser acessíveis somente ao seu proprietário.</span>
+        <section class="case-sidebar" aria-label="Informações do sistema">
+          <p class="classification">USO EXCLUSIVO / CBI</p>
+          <h1>Consulta<br><span>de casos</span></h1>
+          <p class="intro-text">Sistema centralizado de registros criminais da Divisão de Homicídios.</p>
+
+          <dl class="system-info">
+            <div>
+              <dt>Usuário</dt>
+              <dd>Agente Jane</dd>
+            </div>
+            <div>
+              <dt>Setor</dt>
+              <dd>Investigação</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd><span class="online-mark"></span>Conectado</dd>
+            </div>
+          </dl>
+
+          <div class="notice">
+            <strong>AVISO DE SEGURANÇA</strong>
+            <span>O acesso a registros fora da unidade de atribuição pode ser registrado pelo sistema.</span>
           </div>
-          <span class="hero-index" aria-hidden="true">D / 07</span>
         </section>
 
-        <section class="lookup-panel" aria-label="Consulta de arma por ID">
-          <div class="panel-topline">
-            <span class="panel-label"><span class="status-indicator"></span> SESSÃO ATIVA · DANTE</span>
-            <span class="demo-label">ARMARIA Nº 01</span>
-          </div>
+        <section class="lookup-panel" aria-label="Consulta de caso por ID">
+          <header class="record-header">
+            <div>
+              <span class="record-kicker">REGISTRO CENTRAL · CBI</span>
+              <h2>Consulta de dossiê</h2>
+            </div>
+            <span class="confidential-stamp">CONFIDENCIAL</span>
+          </header>
 
           <div class="lookup-content">
             <form id="lookup-form" class="lookup-form">
-              <label for="record-id">IDENTIFICADOR DO ARTEFATO</label>
+              <label for="record-id">NÚMERO DO CASO</label>
               <div class="input-row">
-                <span class="input-prefix" aria-hidden="true">#</span>
-                <input id="record-id" name="record-id" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 1" autocomplete="off" required>
-                <button type="submit">Pesquisar <span aria-hidden="true">↗</span></button>
+                <span class="input-prefix">CBI /</span>
+                <input id="record-id" name="record-id" type="number" min="1" step="1" inputmode="numeric" placeholder="Informe o identificador" autocomplete="off" required>
+                <button type="submit">Consultar registro</button>
               </div>
             </form>
-            <p class="hint"><span>↳</span> Insira o código de registro para abrir um dossiê.</p>
+            <p class="hint">Os resultados são exibidos conforme o nível de acesso da sessão.</p>
+
             <div id="result-area" class="result-area" aria-live="polite">
               <div class="empty-state">
-                <span class="empty-icon" aria-hidden="true">＋</span>
-                <span>Aguardando identificador do artefato</span>
+                <span class="empty-icon" aria-hidden="true">17</span>
+                <div>
+                  <strong>Aguardando consulta</strong>
+                  <span>Digite o número de um caso para iniciar a busca.</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
-
-        <footer class="footer">
-          <span>DEVIL HUNTER ARMORY <span class="footer-separator">/</span> ARQUIVO DE TREINAMENTO</span>
-          <span>Dados fictícios · uso educacional local</span>
-        </footer>
       </main>
+
+      <footer class="footer">
+        <span>CBI · Sistema interno de registros</span>
+        <span>LOG CBI-04 <b>•</b> TERMINAL AUTORIZADO</span>
+      </footer>
     </div>
   </body>
 </html>

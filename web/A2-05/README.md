@@ -1,12 +1,12 @@
-# Arsenal ID — laboratório IDOR
+# Arquivos do CBI — laboratório IDOR
 
-Laboratório educacional autocontido para demonstrar uma falha de autorização por referência direta a objeto (IDOR). A sessão simulada é de Dante, que deveria consultar somente as armas do próprio arsenal. A API retorna armas fictícias por ID sem validar se pertencem a essa identidade.
+Laboratório educacional autocontido para demonstrar uma falha de autorização por referência direta a objeto (IDOR). A sessão simulada é de Jane, que deveria consultar somente os casos sob sua responsabilidade. A API retorna casos fictícios por ID sem validar se pertencem a essa identidade.
 
 > **Aviso:** vulnerabilidade intencional para uso local. Não exponha o serviço à internet, não use dados reais e não reutilize este código em produção.
 
 ## Executar com Docker
 
-Na pasta `web/Sequencial-dms`:
+Na pasta `web/A2-05`:
 
 ```sh
 docker compose up --build
@@ -16,10 +16,11 @@ Abra <http://localhost:8080>. A porta é publicada somente no endereço local `1
 
 ## Exercício
 
-1. Informe `1001`: a arma pertence à identidade simulada `dante`.
-2. Informe `2001`: a arma pertence a `rival`, mas ainda é retornada.
+1. Acesse `http://localhost:8080/caso?id=17`.
+2. Altere o parâmetro `id` para visualizar casos associados a outros agentes.
+3. O caso protegido contém a flag `SERIGY{arquivos_do_cbi_2b8132}`.
 
-A rota `GET /api/records/{id}` não compara o proprietário da arma com a identidade enviada em `X-Lab-User`. A diferença entre localizar um objeto e autorizar seu acesso é o ponto do exercício.
+A rota `GET /api/casos/{id}` não compara o proprietário do caso com a identidade enviada em `X-Lab-User`. A diferença entre localizar um objeto e autorizar seu acesso é o ponto do exercício.
 
 ## Mitigação
 
