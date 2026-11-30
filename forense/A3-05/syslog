@@ -1,0 +1,4 @@
+May 02 23:58:07 crimelab systemd[1]: Started backup-export.service
+May 02 23:58:08 crimelab backup-export[2210]: criando artefato /var/backups/export_2026-05-02.txt
+May 02 23:58:08 crimelab backup-export[2210]: conteudo gerado com sucesso
+May 02 23:58:09 crimelab sshd[2201]: Received disconnect from 203.0.113.44 port 51000:11: disconnected by user

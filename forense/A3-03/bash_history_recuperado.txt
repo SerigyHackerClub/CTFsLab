@@ -1,0 +1,6 @@
+cd /home/dexter
+ls -la
+cat .bash_history | tail
+mv relatorio.txt relatorio_SERIGY{miami_metro_b6e785}.txt
+cat relatorio_SERIGY{miami_metro_b6e785}.txt
+history -c

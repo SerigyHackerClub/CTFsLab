@@ -1,6 +1,6 @@
 FROM debian:12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      vsftpd busybox login passwd \
+      vsftpd busybox login passwd socat \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /var/run/vsftpd/empty /srv/ftp/pub \
     && useradd -m -s /bin/bash morpheus

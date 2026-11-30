@@ -1,0 +1,12 @@
+services:
+  cache-interno:
+    build: ./cache_interno
+    networks: [interna]
+    restart: unless-stopped
+  painel:
+    build: ./painel
+    networks: [interna]
+    ports: ["8083:8083"]
+    restart: unless-stopped
+networks:
+  interna: {}

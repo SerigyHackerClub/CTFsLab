@@ -1,0 +1,16 @@
+services:
+  redis-interno:
+    build: ./redis_node
+    networks: [interna]
+    volumes: ["compartilhado:/shared"]
+    restart: unless-stopped
+  painel:
+    build: ./painel
+    networks: [interna]
+    ports: ["8082:8082"]
+    volumes: ["compartilhado:/shared"]
+    restart: unless-stopped
+networks:
+  interna: {}
+volumes:
+  compartilhado: {}
