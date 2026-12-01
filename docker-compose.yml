@@ -1,0 +1,466 @@
+name: ctf-lab
+
+# Laboratorio de rede do CTFsLab.
+#
+# Sobe todas as maquinas que expoem servicos de rede:
+#   - Web/HTTP: Evil-corp 1/2, A1-01, A2-05, A3-04, A4-01, A4-03,
+#               A6-01, A6-06, A7-06, OSINT A1-05, OSINT A3-06
+#   - Rede:     A1-02 (FTP/Telnet), A1-03 (HTTP/banner), A1-06 (FTP/backdoor),
+#               A4-05 (SSH), A5-03 (SMB/SSH), A5-05 (HTTP/port knocking),
+#               A6-03 (SSH), A6-04 (SSH/NFS), Winterfell (SSH)
+#
+# Uso:
+#   ./lab.sh up       # build + sobe tudo e espera os healthchecks
+#   ./lab.sh status   # tabela com status, portas e IP de cada maquina
+#   ./lab.sh down     # para tudo
+#
+# Os IPs fixos ficam na rede "ctf-lab" (172.28.0.0/24). Os servicos internos
+# (Redis do A6-06 e cache do A7-06) NAO entram nessa rede de proposito.
+
+services:
+  # ==========================================================================
+  # WEB / HTTP
+  # ==========================================================================
+
+  evil-corp-1-frontend:
+    build:
+      context: ./web/Evil-corp-1
+    container_name: ctf-evil-corp-1-frontend
+    ports:
+      - "8080:80"
+    networks:
+      evil1:
+      ctf-lab:
+        ipv4_address: 172.28.0.11
+    depends_on:
+      evil-corp-1-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  evil-corp-1-backend:
+    build:
+      context: ./web/Evil-corp-1/backend
+    container_name: ctf-evil-corp-1-backend
+    ports:
+      - "5501:5500"
+    networks:
+      evil1:
+        aliases:
+          - backend
+      ctf-lab:
+        ipv4_address: 172.28.0.21
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5500/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  evil-corp-2-frontend:
+    build:
+      context: ./web/Evil-corp-2
+    container_name: ctf-evil-corp-2-frontend
+    ports:
+      - "8081:80"
+    networks:
+      evil2:
+      ctf-lab:
+        ipv4_address: 172.28.0.12
+    depends_on:
+      evil-corp-2-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  evil-corp-2-backend:
+    build:
+      context: ./web/Evil-corp-2/backend
+    container_name: ctf-evil-corp-2-backend
+    ports:
+      - "5502:5500"
+    networks:
+      evil2:
+        aliases:
+          - backend
+      ctf-lab:
+        ipv4_address: 172.28.0.22
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5500/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a1-01:
+    build:
+      context: ./web/A1-01
+    container_name: ctf-web-a1-01
+    ports:
+      - "8090:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.15
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a2-05:
+    build:
+      context: ./web/A2-05
+    container_name: ctf-web-a2-05
+    environment:
+      APP_ADDR: 0.0.0.0:8080
+    ports:
+      # Mantem o desafio acessivel somente no host, como no compose original.
+      - "127.0.0.1:8091:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.16
+    restart: unless-stopped
+
+  a3-04:
+    build:
+      context: ./web/A3-04
+    container_name: ctf-web-a3-04
+    ports:
+      - "8092:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.17
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a4-01:
+    build:
+      context: ./web/A4-01
+    container_name: ctf-web-a4-01
+    ports:
+      - "8093:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.18
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a4-03:
+    build:
+      context: ./web/A4-03
+    container_name: ctf-web-a4-03
+    ports:
+      - "8094:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.19
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a6-01:
+    build:
+      context: ./web/A6-01
+    container_name: ctf-web-a6-01
+    environment:
+      APP_ADDR: 0.0.0.0:8080
+    ports:
+      - "8095:8080"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.20
+    restart: unless-stopped
+
+  a6-06-painel:
+    build:
+      context: ./web/A6-06/painel
+    container_name: ctf-a6-06-painel
+    ports:
+      - "8082:8082"
+    networks:
+      muralha:
+      ctf-lab:
+        ipv4_address: 172.28.0.13
+    volumes:
+      - compartilhado:/shared
+    depends_on:
+      a6-06-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a6-06-redis:
+    build:
+      context: ./web/A6-06/redis_node
+    container_name: ctf-a6-06-redis
+    networks:
+      muralha:
+        aliases:
+          - redis-interno
+    volumes:
+      - compartilhado:/shared
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a7-06-painel:
+    build:
+      context: ./web/A7-06/dist/painel
+    container_name: ctf-a7-06-painel
+    ports:
+      - "8083:8083"
+    networks:
+      fate:
+      ctf-lab:
+        ipv4_address: 172.28.0.14
+    environment:
+      CACHE_HOST: cache-interno
+      CACHE_PORT: "7000"
+    depends_on:
+      a7-06-cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a7-06-cache:
+    build:
+      context: ./web/A7-06/dist/cache_interno
+    container_name: ctf-a7-06-cache
+    networks:
+      fate:
+        aliases:
+          - cache-interno
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s = socket.create_connection(('127.0.0.1', 7000), 2); s.close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  osint-a1-05:
+    build:
+      context: ./OSINT/A1-05
+    container_name: ctf-osint-a1-05
+    ports:
+      - "8096:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.23
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  osint-a3-06:
+    build:
+      context: ./OSINT/A3-06
+    container_name: ctf-osint-a3-06
+    ports:
+      - "8097:5000"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.24
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  # ==========================================================================
+  # REDES / SERVICOS
+  # ==========================================================================
+
+  a1-02:
+    build:
+      context: ./redes-linux/A1-02
+    container_name: ctf-redes-a1-02
+    environment:
+      # Necessario para o FTP passivo anunciar um endereco alcancavel.
+      PASV_ADDRESS: "${HOST_IP:-127.0.0.1}"
+    ports:
+      - "2121:21"
+      - "2323:23"
+      - "30000-30010:30000-30010"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.25
+    restart: unless-stopped
+
+  a1-03:
+    build:
+      context: ./redes-linux/A1-03
+    container_name: ctf-redes-a1-03
+    ports:
+      - "8098:8080"
+      - "47831:47831"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.26
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a1-06:
+    build:
+      context: ./redes-linux/A1-06
+    container_name: ctf-redes-a1-06
+    ports:
+      - "2122:2121"
+      - "6200:6200"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.27
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; s = socket.create_connection(('127.0.0.1', 2121), 2); s.close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a4-05:
+    build:
+      context: ./redes-linux/A4-05
+    container_name: ctf-redes-a4-05
+    ports:
+      - "2224:22"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.28
+    restart: unless-stopped
+
+  a5-03:
+    build:
+      context: ./redes-linux/A5-03/dist
+    container_name: ctf-redes-a5-03
+    ports:
+      - "4445:445"
+      - "2222:22"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.29
+    restart: unless-stopped
+
+  a5-05:
+    build:
+      context: ./redes-linux/A5-05/dist
+    container_name: ctf-redes-a5-05
+    ports:
+      - "8099:8080"
+      - "7001:7001"
+      - "7002:7002"
+      - "7003:7003"
+      - "7777:7777"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.30
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  a6-03:
+    build:
+      context: ./redes-linux/A6-03/dist
+    container_name: ctf-redes-a6-03
+    ports:
+      - "2225:22"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.31
+    restart: unless-stopped
+
+  a6-04:
+    build:
+      context: ./redes-linux/A6-04/dist
+    container_name: ctf-redes-a6-04
+    cap_add:
+      - SYS_ADMIN
+    privileged: true
+    ports:
+      - "2226:22"
+      - "2049:2049"
+      - "111:111"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.32
+    restart: unless-stopped
+
+  winterfell-ssh:
+    build:
+      context: ./redes-linux/Portao_de_Winterfell
+    container_name: ctf-winterfell-ssh
+    ports:
+      - "2227:22"
+    networks:
+      ctf-lab:
+        ipv4_address: 172.28.0.33
+    restart: unless-stopped
+
+networks:
+  ctf-lab:
+    name: ctf-lab
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+  evil1:
+  evil2:
+  muralha:
+  fate:
+
+volumes:
+  compartilhado:
+    name: ctf-a6-06-compartilhado

@@ -32,6 +32,87 @@ As flags sao listadas abaixo quando a resolucao ou o segredo ja esta armazenado 
 
 **Executar um desafio Docker:** entre na pasta e use `docker compose up -d --build`. Use `docker compose down` para parar.
 
+### Subir o laboratorio de rede completo
+
+Na raiz do repositorio, o `docker-compose.yml` sobe **todas as maquinas que expoem servicos de rede** (web/HTTP, FTP, Telnet, SSH, SMB, NFS e port knocking) de uma vez:
+
+```bash
+./lab.sh up       # build + sobe tudo e aguarda os healthchecks
+./lab.sh status   # mostra status, portas, acesso e IP de cada maquina
+./lab.sh logs     # acompanha os logs
+./lab.sh down     # para tudo
+./lab.sh clean    # para e remove containers, redes e volume
+```
+
+> Se o seu usuario ainda nao estiver no grupo `docker`, o `lab.sh` usa `sudo docker` automaticamente e pede a senha. Para nao pedir mais: `sudo usermod -aG docker "$USER"` e abra um novo terminal.
+
+#### Web / HTTP
+
+| Maquina | Container | Porta host | Acesso | IP fixo (`ctf-lab`) |
+| --- | --- | --- | --- | --- |
+| Evil-corp-1 (frontend) | `ctf-evil-corp-1-frontend` | 8080 | http://localhost:8080/login.html | `172.28.0.11` |
+| Evil-corp-1 (API) | `ctf-evil-corp-1-backend` | 5501 | http://localhost:5501/login | `172.28.0.21` |
+| Evil-corp-2 (frontend) | `ctf-evil-corp-2-frontend` | 8081 | http://localhost:8081/login.html | `172.28.0.12` |
+| Evil-corp-2 (API) | `ctf-evil-corp-2-backend` | 5502 | http://localhost:5502/login | `172.28.0.22` |
+| A1-01 Matrix | `ctf-web-a1-01` | 8090 | http://localhost:8090/ | `172.28.0.15` |
+| A2-05 Arquivos do CBI | `ctf-web-a2-05` | 8091 | http://localhost:8091/ (somente localhost) | `172.28.0.16` |
+| A3-04 Miami Metro | `ctf-web-a3-04` | 8092 | http://localhost:8092/ | `172.28.0.17` |
+| A4-01 Fsociety robots | `ctf-web-a4-01` | 8093 | http://localhost:8093/ | `172.28.0.18` |
+| A4-03 Plugin Fsociety | `ctf-web-a4-03` | 8094 | http://localhost:8094/ | `172.28.0.19` |
+| A6-01 Credencial da Muralha | `ctf-web-a6-01` | 8095 | http://localhost:8095/ | `172.28.0.20` |
+| A6-06 Alem da Muralha | `ctf-a6-06-painel` | 8082 | http://localhost:8082/ | `172.28.0.13` |
+| A7-06 Rede Fate | `ctf-a7-06-painel` | 8083 | http://localhost:8083/ | `172.28.0.14` |
+| OSINT A1-05 Beto | `ctf-osint-a1-05` | 8096 | http://localhost:8096/ | `172.28.0.23` |
+| OSINT A3-06 Trinity | `ctf-osint-a3-06` | 8097 | http://localhost:8097/ | `172.28.0.24` |
+
+#### Redes e servicos
+
+| Maquina | Container | Porta host | Acesso | IP fixo (`ctf-lab`) |
+| --- | --- | --- | --- | --- |
+| A1-02 FTP Zion | `ctf-redes-a1-02` | 2121 + 30000-30010 | `ftp://localhost:2121` | `172.28.0.25` |
+| A1-02 Telnet Zion | `ctf-redes-a1-02` | 2323 | `telnet localhost 2323` | `172.28.0.25` |
+| A1-03 Grota HTTP | `ctf-redes-a1-03` | 8098 | http://localhost:8098/ | `172.28.0.26` |
+| A1-03 Banner | `ctf-redes-a1-03` | 47831 | `nc localhost 47831` | `172.28.0.26` |
+| A1-06 FTP Lampiao | `ctf-redes-a1-06` | 2122 | `ftp://localhost:2122` | `172.28.0.27` |
+| A1-06 Backdoor | `ctf-redes-a1-06` | 6200 | `nc localhost 6200` | `172.28.0.27` |
+| A4-05 SSH Mr. Robot | `ctf-redes-a4-05` | 2224 | `ssh -p 2224 elliot@localhost` | `172.28.0.28` |
+| A5-03 SMB Rohirrim | `ctf-redes-a5-03` | 4445 | `smbclient -p 4445 -L localhost` | `172.28.0.29` |
+| A5-03 SSH Eomer | `ctf-redes-a5-03` | 2222 | `ssh -p 2222 eomer@localhost` | `172.28.0.29` |
+| A5-05 Portao Negro HTTP | `ctf-redes-a5-05` | 8099 | http://localhost:8099/ | `172.28.0.30` |
+| A5-05 Port knocking | `ctf-redes-a5-05` | 7001-7003 | `knock localhost 7001 7003 7002` | `172.28.0.30` |
+| A5-05 Servico oculto | `ctf-redes-a5-05` | 7777 | http://localhost:7777/ | `172.28.0.30` |
+| A6-03 SSH Daenerys | `ctf-redes-a6-03` | 2225 | `ssh -p 2225 daenerys@localhost` | `172.28.0.31` |
+| A6-04 SSH Tywin | `ctf-redes-a6-04` | 2226 | `ssh -p 2226 tywin@localhost` | `172.28.0.32` |
+| A6-04 NFS Casterly | `ctf-redes-a6-04` | 111 e 2049 | `showmount -e localhost` | `172.28.0.32` |
+| Portao de Winterfell | `ctf-winterfell-ssh` | 2227 | `ssh -p 2227 ned_stark@localhost` | `172.28.0.33` |
+
+#### Servicos internos (nao publicados no host)
+
+| Maquina | Container | Porta interna | Acesso | IP |
+| --- | --- | --- | --- | --- |
+| A6-06 Redis | `ctf-a6-06-redis` | 6379 | somente rede `muralha` | dinamico |
+| A7-06 Cache | `ctf-a7-06-cache` | 7000 | somente rede `fate` | dinamico |
+
+- Acessando de outra maquina, use `HOST_IP=192.168.x.x ./lab.sh status`; o script mostra as URLs/IPs corretos.
+- O FTP do A1-02 usa `HOST_IP` para anunciar o endereco do modo passivo. Se rodar `docker compose` direto, exporte antes: `export HOST_IP=$(hostname -I | awk '{print $1}')`.
+- As APIs das Evil-corp tambem podem ser testadas direto, por exemplo:
+  `curl -X POST http://localhost:5501/login -H 'Content-Type: application/json' -d '{"username":"admin","password":"x"}'`.
+- Os servicos internos (Redis do A6-06 e cache do A7-06) nao sao publicados no host de proposito: o caminho e o SSRF dos paineis.
+- Cada desafio continua funcionando sozinho na propria pasta (`docker compose up -d --build`), com portas exclusivas para nao conflitar com os demais.
+
+#### Verificacao rapida e problemas comuns
+
+```bash
+./lab.sh status                          # containers, portas, acesso e IPs
+docker compose ps                        # estado direto do Compose
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/login.html
+```
+
+- **`Could not resolve 'deb.debian.org'` no build:** o DNS do daemon esta apontando para o roteador local. Use DNS publicos em `/etc/docker/daemon.json` (`{"dns": ["1.1.1.1", "8.8.8.8", "9.9.9.9"]}`) e reinicie com `sudo systemctl restart docker`.
+- **`permission denied ... /var/run/docker.sock`:** rode `sudo usermod -aG docker "$USER"` e abra uma sessao nova (ou `newgrp docker`). Enquanto isso o `lab.sh` cai para `sudo docker` automaticamente.
+- **Port knocking (A5-05):** de um pequeno intervalo entre as batidas, por exemplo `for p in 7001 7003 7002; do nc -z -w1 localhost $p; sleep 0.3; done`. O servico oculto em `7777` fica aberto por 120 segundos.
+- **NFS (A6-04):** o container precisa de `privileged` + `SYS_ADMIN` (ja configurado no compose) e publica `111`/`2049` no host.
+
 ## Redes e Linux
 
 | ID/Pasta | Descricao | Flag |

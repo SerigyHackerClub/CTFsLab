@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5500/login";
+const API_URL = "/login";
 
 const form = document.getElementById("login-form");
 const message = document.getElementById("message");

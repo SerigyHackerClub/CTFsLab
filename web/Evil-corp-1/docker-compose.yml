@@ -1,16 +1,32 @@
+name: evil-corp-1
+
 services:
   backend:
     build: ./backend
-    container_name: sqli-backend
+    container_name: evil-corp-1-backend
     ports:
-      - "5500:5500"
+      - "5501:5500"
+    networks:
+      - evil1
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5500/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
     restart: unless-stopped
 
   frontend:
     build: .
-    container_name: sqli-frontend
+    container_name: evil-corp-1-frontend
     ports:
       - "8080:80"
-    restart: unless-stopped
+    networks:
+      - evil1
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  evil1:

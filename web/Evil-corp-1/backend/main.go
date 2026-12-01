@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -92,7 +93,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 	var req LoginRequest
 	contentType := r.Header.Get("Content-Type")
 
-	if contentType == "application/json" {
+	if strings.HasPrefix(contentType, "application/json") {
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			w.WriteHeader(http.StatusBadRequest)
 			json.NewEncoder(w).Encode(LoginResponse{Error: "Requisição inválida"})
@@ -134,6 +135,10 @@ func main() {
 	initDB()
 	defer db.Close()
 
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("ok"))
+	})
 	http.HandleFunc("/login", loginHandler)
 
 	fmt.Println("Servidor rodando em http://localhost:5500")

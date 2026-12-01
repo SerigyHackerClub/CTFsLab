@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -50,7 +51,7 @@ func initDB() {
 	}
 
 	insertUsers := `
-	INSERT OR IGNORE INTO users (username, password, role) VALUES 
+	INSERT INTO users (username, password, role) VALUES
 	('admin', 'Serigy{uN10n_b4s3d_2ql_1nj3ct10n_d4t4_3xtr4ct10n}', 'admin'),
 	('alice.ferreira', '3x4mpl3_p@ssw0rd_2026', 'user'),
 	('bob.silva', 'P@ssw0rd!123', 'user'),
@@ -66,7 +67,10 @@ func initDB() {
 	('mateus.intern', 'st4g14r10_t3c_2026', 'intern'),
 	('natalia.analyst', 'd4t4_4n4lyst_qu3ry_p4ss', 'analyst'),
 	('bot_backup', 'b4ckup_4ut0m4t10n_23rv1c3_k3y', 'service_account'),
-	('bot_ci_cd', 'd3pl0y_p1p3l1n3_t0k3n_2026', 'service_account');`
+	('bot_ci_cd', 'd3pl0y_p1p3l1n3_t0k3n_2026', 'service_account')
+	ON CONFLICT(username) DO UPDATE SET
+		password = excluded.password,
+		role = excluded.role;`
 
 	_, err = db.Exec(insertUsers)
 	if err != nil {
@@ -92,7 +96,7 @@ func loginHandler(w http.ResponseWriter, r *http.Request) {
 	var req LoginRequest
 	contentType := r.Header.Get("Content-Type")
 
-	if contentType == "application/json" {
+	if strings.HasPrefix(contentType, "application/json") {
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			w.WriteHeader(http.StatusBadRequest)
 			json.NewEncoder(w).Encode(LoginResponse{Error: "Requisição inválida"})
@@ -134,6 +138,10 @@ func main() {
 	initDB()
 	defer db.Close()
 
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte("ok"))
+	})
 	http.HandleFunc("/login", loginHandler)
 
 	fmt.Println("Servidor rodando em http://localhost:5500")

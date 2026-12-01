@@ -1,6 +1,6 @@
 FROM debian:12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      openssh-server gcc cron passwd \
+      openssh-server gcc libc6-dev cron passwd \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /run/sshd \
     && useradd -m -s /bin/bash elliot
